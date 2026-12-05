@@ -1,10 +1,10 @@
 # Equipment Rental Management System
 **CIS2368 Final Project**
 
-A full-stack application built using a 3-tier architecture to manage an equipment rental business. 
+A full-stack application built using a 3-tier architecture to manage an equipment rental business. Both the frontend and backend are deployed to the cloud using Render.
 
-* **Sprint 1 (Backend):** A REST API built with Python and Flask, connected to a MySQL database hosted on AWS RDS. It features full CRUD operations, SQL transactions for inventory management, and strict business rules to prevent data inconsistency.
-* **Sprint 2 (Frontend):** A dynamic web interface built with Node.js, Express, and EJS templates. It fully integrates with the Flask API, hides database primary keys from the user, and handles UI error messages for backend business rules.
+* **Sprint 1 (Backend):** A REST API built with Python and Flask, connected to a MySQL database hosted on AWS RDS. It features full CRUD operations, SQL transactions for inventory management, and strict business rules to prevent data inconsistency. Deployed to Render.
+* **Sprint 2 (Frontend):** A dynamic web interface built with Node.js, Express, and EJS templates. It fully integrates with the Flask API, hides database primary keys from the user, and handles UI error messages for backend business rules. Deployed to Render.
 
 ## Live Deployment (Extra Credit)
 * **Frontend UI:** https://equipment-rental-api-j8wy.onrender.com/api/inventory or https://equipment-rental-api-j8wy.onrender.com/health

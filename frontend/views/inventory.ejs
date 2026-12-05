@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: 'Inventory' }) %>
+
+<h1>Current Inventory</h1>
+
+<% if (apiError) { %>
+  <div class="error" style="color: red;"><%= apiError %></div>
+<% } %>
+
+<table>
+  <tr>
+    <th>Equipment</th>
+    <th>Category</th>
+    <th>Daily rate</th>
+    <th>Available</th>
+  </tr>
+  <% if (typeof items === 'undefined' || items.length === 0) { %>
+    <tr><td colspan="4">No inventory found.</td></tr>
+  <% } else { %>
+    <% items.forEach(i => { %>
+      <tr>
+        <td><%= i.equipmentname %></td>
+        <td><%= i.categoryname %></td>
+        <!-- Safely format the rate -->
+        <td>$<%= parseFloat(i.dailyrate).toFixed(2) %></td>
+        <td><%= i.quantityavailable %></td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>
+
+<%- include('partials/footer') %>

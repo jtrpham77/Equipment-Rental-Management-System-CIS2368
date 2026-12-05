@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: 'Customer Rentals' }) %>
+
+<h1>Current Rentals for <%= customer.firstname %> <%= customer.lastname %></h1>
+
+<% if (apiError) { %><div class="error"><%= apiError %></div><% } %>
+
+<p><a href="/customers">← Back to Customers</a></p>
+
+<table>
+  <tr>
+    <th>Equipment</th>
+    <th>Daily Rate</th>
+    <th>Currently Rented</th>
+  </tr>
+  <% if (typeof rentals === 'undefined' || rentals.length === 0) { %>
+    <tr><td colspan="3">This customer has no equipment rented out right now.</td></tr>
+  <% } else { %>
+    <% rentals.forEach(r => { %>
+      <tr>
+        <td><%= r.equipmentname %></td>
+        <td>$<%= Number(r.dailyrate).toFixed(2) %></td>
+        <td><%= r.currentlyrented %></td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,40 @@
+<%- include('partials/header', { title: 'Equipment' }) %>
+
+<h1>Equipment</h1>
+
+<% if (apiError) { %><div class="error"><%= apiError %></div><% } %>
+<% if (message) { %><div class="<%= type %>"><%= message %></div><% } %>
+
+<h2>Add equipment</h2>
+<form action="/equipment/add" method="POST">
+  <input name="equipmentname" placeholder="Equipment name" required>
+  <select name="categoryid" required>
+    <option value="">Choose a category</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.id %>"><%= c.categoryname %></option>
+    <% }) %>
+  </select>
+  <input name="dailyrate" type="number" step="0.01" min="0" placeholder="Daily rate" required>
+  <input name="quantityavailable" type="number" min="0" placeholder="Quantity" required>
+  <button type="submit">Add</button>
+</form>
+
+<h2>All equipment</h2>
+<% equipment.forEach(e => { %>
+  <form action="/equipment/update" method="POST" style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="hidden" name="id" value="<%= e.id %>">
+    <input name="equipmentname" value="<%= e.equipmentname %>" required>
+    <select name="categoryid" required>
+      <% categories.forEach(c => { %>
+        <option value="<%= c.id %>" <%= c.id === e.categoryid ? 'selected' : '' %>><%= c.categoryname %></option>
+      <% }) %>
+    </select>
+    <input name="dailyrate" type="number" step="0.01" min="0" value="<%= e.dailyrate %>" required>
+    <input name="quantityavailable" type="number" min="0" value="<%= e.quantityavailable %>" required>
+    <button type="submit">Save</button>
+    <button type="submit" formaction="/equipment/delete" formnovalidate
+            onclick="return confirm('Delete this equipment?')">Delete</button>
+  </form>
+<% }) %>
+
+<%- include('partials/footer') %>

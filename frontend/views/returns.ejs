@@ -1,0 +1,74 @@
+<%- include('partials/header', { title: 'Returns' }) %>
+
+<h1>Returns</h1>
+
+<!-- Flash Messages -->
+<% if (apiError) { %><div class="error" style="color: red; margin-bottom: 10px;"><%= apiError %></div><% } %>
+<% if (message) { %>
+  <div class="<%= type %>" style="color: <%= type === 'error' ? 'red' : 'green' %>; margin-bottom: 10px;">
+    <%= message %>
+  </div>
+<% } %>
+
+<h2>Process a Return</h2>
+<form action="/returns/add" method="POST" style="margin-bottom: 20px;">
+  <div style="margin-bottom: 10px;">
+    <label>Customer:</label>
+    <select name="customerid" required>
+      <option value="">Select Customer...</option>
+      <% customers.forEach(c => { %>
+        <option value="<%= c.id %>"><%= c.firstname %> <%= c.lastname %></option>
+      <% }) %>
+    </select>
+  </div>
+  
+  <div style="margin-bottom: 10px;">
+    <label>Equipment:</label>
+    <select name="equipmentid" required>
+      <option value="">Select Equipment...</option>
+      <% equipment.forEach(e => { %>
+        <option value="<%= e.id %>"><%= e.equipmentname %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" required>
+  </div>
+
+  <button type="submit">Return</button>
+</form>
+
+<hr>
+
+<h2>Return History</h2>
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Equipment</th>
+    <th>Qty Returned</th>
+    <th>Action</th>
+  </tr>
+  <% if (typeof returns === 'undefined' || returns.length === 0) { %>
+    <tr><td colspan="5">No returns found.</td></tr>
+  <% } else { %>
+    <% returns.forEach(r => { %>
+      <tr>
+        <td><%= r.date ? r.date.split(' ')[0] : 'N/A' %></td>
+        <td><%= r.firstname %> <%= r.lastname %></td>
+        <td><%= r.equipmentname %></td>
+        <td><%= r.quantity %></td>
+        <td>
+          <form action="/returns/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this return?');">
+            <input type="hidden" name="id" value="<%= r.id %>">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>
+
+<%- include('partials/footer') %>

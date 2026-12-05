@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: 'Categories' }) %>
+
+<h1>Categories</h1>
+
+<% if (apiError) { %><div class="error"><%= apiError %></div><% } %>
+<% if (message) { %><div class="<%= type %>"><%= message %></div><% } %>
+
+<h2>Add a category</h2>
+<form action="/categories/add" method="POST">
+  <input name="categoryname" placeholder="Category name" required>
+  <input name="description" placeholder="Description">
+  <button type="submit">Add</button>
+</form>
+
+<h2>All categories</h2>
+<% categories.forEach(c => { %>
+  <form action="/categories/update" method="POST" style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="hidden" name="id" value="<%= c.id %>">
+    <input name="categoryname" value="<%= c.categoryname %>" required>
+    <input name="description" value="<%= c.description || '' %>">
+    <button type="submit">Save</button>
+    <button type="submit" formaction="/categories/delete" formnovalidate
+            onclick="return confirm('Delete this category?')">Delete</button>
+  </form>
+<% }) %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,74 @@
+<%- include('partials/header', { title: 'Rentals' }) %>
+
+<h1>Rentals</h1>
+
+<!-- Flash Messages -->
+<% if (apiError) { %><div class="error" style="color: red; margin-bottom: 10px;"><%= apiError %></div><% } %>
+<% if (message) { %>
+  <div class="<%= type %>" style="color: <%= type === 'error' ? 'red' : 'green' %>; margin-bottom: 10px;">
+    <%= message %>
+  </div>
+<% } %>
+
+<h2>Create New Rental</h2>
+<form action="/rentals/add" method="POST" style="margin-bottom: 20px;">
+  <div style="margin-bottom: 10px;">
+    <label>Customer:</label>
+    <select name="customerid" required>
+      <option value="">Select Customer...</option>
+      <% customers.forEach(c => { %>
+        <option value="<%= c.id %>"><%= c.firstname %> <%= c.lastname %></option>
+      <% }) %>
+    </select>
+  </div>
+  
+  <div style="margin-bottom: 10px;">
+    <label>Equipment:</label>
+    <select name="equipmentid" required>
+      <option value="">Select Equipment...</option>
+      <% equipment.forEach(e => { %>
+        <option value="<%= e.id %>"><%= e.equipmentname %> (Available: <%= e.quantityavailable %>)</option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" required>
+  </div>
+
+  <button type="submit">Rent</button>
+</form>
+
+<hr>
+
+<h2>Rental History</h2>
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Customer</th>
+    <th>Equipment</th>
+    <th>Qty</th>
+    <th>Action</th>
+  </tr>
+  <% if (typeof rentals === 'undefined' || rentals.length === 0) { %>
+    <tr><td colspan="5">No rentals found.</td></tr>
+  <% } else { %>
+    <% rentals.forEach(r => { %>
+      <tr>
+        <td><%= r.date ? r.date.split(' ')[0] : 'N/A' %></td>
+        <td><%= r.firstname %> <%= r.lastname %></td>
+        <td><%= r.equipmentname %></td>
+        <td><%= r.quantity %></td>
+        <td>
+          <form action="/rentals/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this rental?');">
+            <input type="hidden" name="id" value="<%= r.id %>">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  <% } %>
+</table>
+
+<%- include('partials/footer') %>

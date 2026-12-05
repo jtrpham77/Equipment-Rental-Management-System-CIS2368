@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: 'Customers' }) %>
+
+<h1>Customers</h1>
+
+<% if (apiError) { %><div class="error"><%= apiError %></div><% } %>
+<% if (message) { %><div class="<%= type %>"><%= message %></div><% } %>
+
+<h2>Add a customer</h2>
+<form action="/customers/add" method="POST">
+  <input name="firstname" placeholder="First name" required>
+  <input name="lastname" placeholder="Last name" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <button type="submit">Add</button>
+</form>
+
+<h2>All customers</h2>
+<% customers.forEach(c => { %>
+  <form action="/customers/update" method="POST" style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="hidden" name="id" value="<%= c.id %>">
+    <input name="firstname" value="<%= c.firstname %>" required>
+    <input name="lastname" value="<%= c.lastname %>" required>
+    <input name="email" type="email" value="<%= c.email %>" required>
+    <button type="submit">Save</button>
+    <button type="submit" formaction="/customers/delete" formnovalidate
+            onclick="return confirm('Delete this customer?')">Delete</button>
+  </form>
+<% }) %>
+
+<%- include('partials/footer') %>

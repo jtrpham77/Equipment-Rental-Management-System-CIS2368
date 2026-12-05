@@ -2,7 +2,7 @@ const express = require('express');
 const app = express();
 
 // Address of the Flask API from Sprint 1
-const API = 'http://127.0.0.1:5000';
+const API = 'https://equipment-rental-api.onrender.com';
 
 // Use EJS for the pages, and let the server read data sent from forms
 app.set('view engine', 'ejs');

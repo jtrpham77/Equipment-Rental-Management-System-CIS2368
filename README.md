@@ -1,6 +1,27 @@
-# Equipment Rental Management System (Sprint 1: Backend)
+# Equipment Rental Management System
+**CIS2368 Final Project**
 
-CIS2368 Final Project, Sprint 1. A REST API for an equipment rental business, built with Python and Flask and connected to a MySQL database hosted on AWS RDS.
+A full-stack application built using a 3-tier architecture to manage an equipment rental business. 
+
+* **Sprint 1 (Backend):** A REST API built with Python and Flask, connected to a MySQL database hosted on AWS RDS. It features full CRUD operations, SQL transactions for inventory management, and strict business rules to prevent data inconsistency.
+* **Sprint 2 (Frontend):** A dynamic web interface built with Node.js, Express, and EJS templates. It fully integrates with the Flask API, hides database primary keys from the user, and handles UI error messages for backend business rules.
+
+## Live Deployment (Extra Credit)
+* **Frontend UI:** https://equipment-rental-api-j8wy.onrender.com/api/inventory or https://equipment-rental-api-j8wy.onrender.com/health
+* **Flask REST API:** (https://equipment-rental-frontend-lrzu.onrender.com/)
+
+## Core Features & Business Rules
+* **Customers, Categories, & Equipment:** Full CRUD operations with inline editing.
+* **Rentals:** Deducts from available inventory. The API prevents renting if there is insufficient stock.
+* **Returns:** Adds back to available inventory. The API calculates outstanding balances and prevents a customer from returning more items than they currently have rented.
+* **Inventory & Customer Views:** Dynamically joins tables to show real-time available stock and specific customer rental histories.
+* **Security:** Primary keys (IDs) are completely hidden from the frontend UI.
+
+## Technologies Used
+* **Backend API:** Python, Flask, MySQL Connector
+* **Database:** MySQL (AWS RDS)
+* **Frontend UI:** Node.js, Express, EJS, HTML/CSS
+* **Deployment:** Render
 
 **Author:** Joanna Pham
 

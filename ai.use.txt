@@ -1,0 +1,24 @@
+Tool was used:
+Claude and Copilot ai on VScode
+Notepad, terminal, PowerShell instead of Postman
+
+What it was used for:
+give me the function syntax and explain each function 
+Guide and analysis each syntax, column position I choose
+Explain the step I need to do for MySQL and VsCode
+
+The prompts I used:
+I know how to use MySQL Workbench, but i need your help to give ideas and fill at least 15 records. Now I have a table name item, which have following columns: Customer Table (id, firstname, lastname, email), Category table (id, categoryname, description), Equipment Table (id, equipmentname, categoryid, dailyrate, quantityavailable), RentalTransaction Table (id, date, customerid, equipmentid, quantity. (Date and id generated automatically.)), ReturnTransaction Table (id, date, customerid, equipmentid, quantity. (Date and id generated automatically.)).
+Can you please guide step by step but don't give me a code yet, instead, give me the function and explain function
+Can you explain those line please? 
+def customer_rentals():
+    customerid = request.args.get('customerid') or request.args.get('id')
+    if customerid is None:
+        raise ValueError('Provide customerid, e.g. ?customerid=1')
+    crudops.require_exists('customer', customerid)
+    return jsonify(crudops.get_customer_rentals(customerid)), 200
+
+Can you verify if I can test the browser with http://127.0.0.1:5000/api/customer?id=1 and it will show only Anna Nguyen?
+
+What I kept vs what I changed:
+I used Claude as a tutor. It explained how to create the tables in MySQL Workbench, helped write the functions in crudops.py and the Flask routes in app.py, and helped me fix PowerShell and file-path errors. I ran and tested everything myself. It also provided and explained the Flask API code in app.py and the database functions in crudops.py, including the two business rules (no renting beyond available inventory, no returning more than is currently rented). It helped me debug setup problems such as Python/pip errors, file paths, and unsaved files, and it drafted a README template and an outline for my presentation video. I ran and tested the code myself in Postman, made the Git commits, and reviewed the code so I can explain how it works.

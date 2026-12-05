@@ -7,7 +7,7 @@ A full-stack application built using a 3-tier architecture to manage an equipmen
 * **Sprint 2 (Frontend):** A dynamic web interface built with Node.js, Express, and EJS templates. It fully integrates with the Flask API, hides database primary keys from the user, and handles UI error messages for backend business rules.
 
 ## Live Deployment (Extra Credit)
-* **Frontend UI:** [Insert your Render Frontend URL here]
+* **Frontend UI:** (https://equipment-rental-api-j8wy.onrender.com/api/inventory)
 * **Flask REST API:** [Insert your Render API URL here]
 
 ## Core Features & Business Rules
